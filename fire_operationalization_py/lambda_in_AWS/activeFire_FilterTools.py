@@ -118,7 +118,7 @@ def find_file_by_band_name(search_dir, band_to_search):
 # Called by get_bands_as_cogs(...)
 # Returns .cog of the band_file
 # ---------------------------------------------
-def find_band_jp2file_make_cog(directory_to_search, band_to_search, safeFileName, firename):
+def find_band_jp2file_make_cog(directory_to_search, band_to_search, safeFileName, firename, numberOfActiveFirePixels):
     band_file_dir, found_file = find_file_by_band_name(directory_to_search, band_to_search)
     band_filename = os.path.splitext(os.path.basename(found_file))[0]
     if found_file:
@@ -154,19 +154,20 @@ def find_band_jp2file_make_cog(directory_to_search, band_to_search, safeFileName
         overview_resampling = Resampling.nearest
         )
     print(f"Converted {input_jp2} to Cloud Optimized GeoTIFF: {local_output_cog}")
-    numberOfActiveFirePixels = findIfActiveFire(local_output_cog)
+    if band_to_search == 'B12':
+        numberOfActiveFirePixels = findIfActiveFire(local_output_cog)
     date_str = safeFileName[11:19] # 20260804
     year = date_str[:4]
     month = date_str[4:6]
     day = date_str[6:8]
-    if numberOfActiveFirePixels > 10:
+    if (band_to_search=='B12' or band_to_search=='SCL') and numberOfActiveFirePixels > 10:
         print("Saving COG to S3 for analysis because there is more than (10 pixels) 100 sq.m of active fire")    
         s3.upload_file(
             local_output_cog,
             "s2-fire-ard",
             f"Result_Images/Input_COG_Images/{year}/{month}/{day}/{safeFileName}/{band_filename}_cog.tif"
             )
-    return local_output_cog
+    return numberOfActiveFirePixels, local_output_cog
 
 # ---------------------------------------------
 # Function to return a list of cog band files after converting .jp2 in SAFE into .cog
@@ -184,14 +185,22 @@ def get_bands_as_cogs(bands, inputDataDir, firename):
         print("No 'img_data' directory found.")
     
     results = {}
-    
+    numberOfActiveFirePixels = 0
     for band in bands:
         if band == "B04":
             path = img_data_path + "/R20m"
+        elif band == "B12":
+            path = img_data_path + "/R20m"
+        elif band == "TCI":
+            path = img_data_path + "/R20m"
+        elif band == "SCL":
+            path = img_data_path + "/R20m"
         else:
             path = img_data_path
-    
-        results[band] = find_band_jp2file_make_cog(path, band, safeFileName, firename)
+        if band == "B12":
+            numberOfActiveFirePixels, results[band] = find_band_jp2file_make_cog(path, band, safeFileName, firename, numberOfActiveFirePixels)
+        elif band == "SCL" and numberOfActiveFirePixels > 10:
+            numberOfActiveFirePixels, results[band] = find_band_jp2file_make_cog(path, band, safeFileName, firename, numberOfActiveFirePixels)
         
     return results
     
