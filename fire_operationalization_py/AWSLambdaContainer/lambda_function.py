@@ -4,7 +4,7 @@ import boto3
 import traceback
 from urllib.parse import urlparse
 from pathlib import PurePosixPath
-
+import time 
 s3 = boto3.client("s3")
 
 count = 0
@@ -18,6 +18,8 @@ def lambda_handler(event, context):
             #   and key of the file that triggered the event.
             records = event.get('Records')
             count = 0 
+            #B12_cog_file = ""
+            #SCL_cog_file = ""
             for rec in records:
                 bucket_name = rec['s3']['bucket']['name']
                 obj = rec['s3']['object']
@@ -25,15 +27,23 @@ def lambda_handler(event, context):
                 print(f"bucket_name: {bucket_name}")
                 print(f"obj: {obj}") 
                 print(f"key: {fn}")
-                if fn.endswith("cog.tif"):
-                    s3_uri = f"s3://{bucket_name}/{fn}"
-                    cog_file = PurePosixPath(urlparse(s3_uri).path)
-                count = count + 1
-                print(f"File number {count}: Name of cog file is: {cog_file}")
-                safeFileName = cog_file.parent.name
-                fireProjectName = "August_14_FirePolygon_Test_FromLambda"
-                firePolygonsTools.convert_firePixels_as_polygons(cog_file, fireProjectName,safeFileName)
-                print(f"------------------------------------------------------------------------------------------------------------------")
+                if fn.endswith("B12_20m_cog.tif"):
+                    B12_s3_uri = f"s3://{bucket_name}/{fn}"
+                    B12_cog_file = PurePosixPath(urlparse(B12_s3_uri).path)
+                    count = count + 1
+                    print(f"File number {count}:Name of B12 cog file is: {B12_cog_file}")
+                    safeFileName = B12_cog_file.parent.name
+                #elif fn.endswith("SCL_20m_cog.tif"):
+                    #SCL_s3_uri = f"s3://{bucket_name}/{fn}"
+                    #SCL_cog_file = PurePosixPath(urlparse(SCL_s3_uri).path)
+                    #count = count + 1
+                    time.sleep(10) # to wait for this SCL file to be placed 
+                    SCL_cog_file = B12_cog_file.with_name(B12_cog_file.name.replace("B12", "SCL"))
+                    print(f"File number {count}: Name of SCL cog file is: {SCL_cog_file}")
+                    #safeFileName = SCL_cog_file.parent.name
+            fireProjectName = "Sep_10_B12_with_SCL_cloud_mask"
+            firePolygonsTools.convert_firePixels_as_polygons(B12_cog_file, SCL_cog_file, fireProjectName,safeFileName)
+            print(f"------------------------------------------------------------------------------------------------------------------")
     except Exception as e:
         trc_back = traceback.format_exc()
         print(trc_back)
