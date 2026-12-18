@@ -353,7 +353,8 @@ def find_band_jp2file_make_cog(directory_to_search, band_to_search, safeFileName
     #print(f"JP2 CRS is {jp2_crs}")
 
     # Output COG file path
-    output_dir = os.path.join("../", "input_images", "Input_COG_Images", projectName, safeFileName)
+    #output_dir = os.path.join("../", "input_images", "Input_COG_Images", projectName, safeFileName)
+    output_dir = os.path.join("input_images", "Input_COG_Images", projectName, safeFileName)
     
     # Create folders if they don't exist
     os.makedirs(output_dir, exist_ok=True)
