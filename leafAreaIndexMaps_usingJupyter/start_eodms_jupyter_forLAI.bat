@@ -5,13 +5,13 @@ REM call "%UserProfile%\AppData\Local\miniconda3\Scripts\activate.bat" py310_rcm
 
 REM Change directory to your Jupyter working folder
 REM cd "C:\Users\kgurusam\OneDrive - NRCan RNCan\Documents\Work\EODMS_CCRS\EODMS_Jupyter"
-cd /d "C:\NRCanWorkData\EODMS_CCRS\EODMS_LAI_S2_Res\eodms_vegindices"
+cd /d "C:\NRCanWorkData\EODMS_CCRS\EODMS_Sentinel_Notebooks\leafAreaIndexMaps_usingJupyter"
 
 REM actuvate the virtual env
 call leaf_py312\Scripts\activate.bat
 
 REM Set PROJ_DATA path
-set "PROJ_DATA=C:\NRCanWorkData\EODMS_CCRS\EODMS_LAI_S2_Res\eodms_vegindices\leaf_py312\Lib\site-packages\rasterio\proj_data"
+set "PROJ_DATA=C:\NRCanWorkData\EODMS_CCRS\EODMS_Sentinel_Notebooks\leafAreaIndexMaps_usingJupyter\leaf_py312\Lib\site-packages\rasterio\proj_data"
 
 REM echo %VIRTUAL_ENV%
 
