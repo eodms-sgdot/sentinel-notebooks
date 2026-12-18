@@ -1,0 +1,13 @@
+leaf_py312/
+Results/
+Result_Images/
+sentinel_2_data/
+.ipynb_checkpoints/
+source/.ipynb_checkpoints/
+LAILambda/AWSLambdaContainer/awsLambdaBased/__pycache__
+LAIlambda/AWSLambdaContainer/awsLambdaBased/__pycache__
+source/__pycache__
+/.ipynb_checkpoints
+/input_images
+LAIlambda/Documentation
+

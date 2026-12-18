@@ -1,0 +1,49 @@
+Understanding the pickle file ...
+Most likely a google earth engine flattened model says copilot:
+
+Inputs = 11
+Hidden neurons = 5
+Outputs = 1
+
+Weights1 = 11 × 5 = 55
+Bias1    = 5
+Weights2 = 5
+Bias2    = 1
+
+Row number 30-84 are the 55 hidden layer weights.
+
+Its described with these numbers:
+tabledata6  = 11
+tabledata18 = 11
+tabledata30 = 55
+tabledata86 = 5
+tabledata92 = 5
+tabledata98 = 1
+tabledata100 = 1
+tabledata102 = 1
+
+Inputs = 11
+Hidden neurons = 5
+Outputs = 1
+
+Weights1 = 11 × 5 = 55
+Bias1    = 5
+Weights2 = 5
+Bias2    = 1
+
+Table 31-85, first hidden layer weights 
+Table 87-91 - hidden bias (for the five)
+Table 93-97 - output weights (five)
+Table 99 - output bias (ippidiyappattai pasumattai intha thenna maraththila katti :D ...)
+
+55 weights
+5 hidden biases
+5 output weights
+1 output bias
+
+
+11 inputs
+     ↓
+  5 hidden neurons (tansig)
+     ↓
+  1 output neuron (linear)
