@@ -1,0 +1,10 @@
+watchdog
+requests
+numpy
+geopandas
+matplotlib
+rasterio
+stackstac
+pystac_client
+boto3
+jupyterlab

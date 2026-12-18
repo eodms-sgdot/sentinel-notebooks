@@ -1,0 +1,19 @@
+In Powershell cd to the folder for the project:
+>> cd <your folder>\EODMS_Sentinel_Notebooks\fireMaps_usingJupyter
+
+Create the venv again
+>> py -3.12 -m venv fireOpn_env
+
+Activate it
+>> fireOpn_env\Scripts\activate
+
+Reinstall the requirements:
+-- make sure you have a copy of the requirements file
+>> python.exe -m pip install --upgrade pip
+>> pip install -r requirements.txt
+
+Set the environment for proj_data
+>>  $env:PROJ_DATA="<your_folder>\EODMS_Sentinel_Notebooks\fireMaps_usingJupyter\.fireOpn_env\Lib\site-packages\pyproj\proj_dir\share\proj"
+
+Start jupyter lab
+>> Jupyter lab

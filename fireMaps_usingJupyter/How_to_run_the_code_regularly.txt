@@ -1,0 +1,11 @@
+In Powershell cd to the folder for the project:
+>> cd <your folder>\EODMS_Sentinel_Notebooks\fireMaps_usingJupyter
+
+Activate the virtual env
+>> fireOpn_env\Scripts\activate
+
+Set the environment for proj_data
+>>  $env:PROJ_DATA="<your_folder>\EODMS_Sentinel_Notebooks\fireMaps_usingJupyter\.fireOpn_env\Lib\site-packages\pyproj\proj_dir\share\proj"
+
+Start jupyter lab
+>> Jupyter lab

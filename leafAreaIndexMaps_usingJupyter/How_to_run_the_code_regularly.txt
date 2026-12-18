@@ -1,0 +1,11 @@
+In Powershell cd to the folder for the project:
+>> cd <your folder>\EODMS_Sentinel_Notebooks\leafAreaIndexMaps_usingJupyter
+
+Activate the virtual env
+>> leaf_py312\Scripts\activate
+
+Set the environment for proj_data
+>>  $env:PROJ_DATA="<your folder>\EODMS_Sentinel_Notebooks\leafAreaIndexMaps_usingJupyter\.leaf_py312\Lib\site-packages\rasterio\proj_data"
+
+Start jupyter lab
+>> Jupyter lab
