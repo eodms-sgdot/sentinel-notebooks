@@ -6,6 +6,6 @@ sentinel_2_data/
 source/.ipynb_checkpoints/
 source/__pycache__
 /.ipynb_checkpoints
-input_images/
+/input_images
 LAIlambda/Documentation
 
