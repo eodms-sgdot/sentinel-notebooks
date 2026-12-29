@@ -463,6 +463,26 @@ def make_ds_from_cogs(cog_paths, chunks=None):
     bands = {}
     for output_band, source_band in band_map.items():
         band = rxr.open_rasterio(cog_paths[source_band], chunks=chunks).squeeze()
+        
+        #Dec 29 CRS error check
+        """
+        print("Output band:", output_band)
+        print("Band CRS:", band.rio.crs)
+        print("Template CRS:", template.rio.crs)
+        
+        print("Band attributes:", band.attrs)
+        print("Band coordinates:", list(band.coords))
+        
+        print("Band shape:", band.shape)
+        print("Template shape:", template.shape)
+        
+        #---------------------------
+        print("Spatial reference attributes:")
+        print(band.spatial_ref.attrs)
+
+        print("\nTemplate spatial reference:")
+        print(template.spatial_ref.attrs)
+        """
         if (
             band.rio.crs != template.rio.crs
             or band.sizes["x"] != template.sizes["x"]

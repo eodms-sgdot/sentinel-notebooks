@@ -11,6 +11,8 @@ REM actuvate the virtual env
 call leaf_py312\Scripts\activate.bat
 
 REM Set PROJ_DATA path
+REM set PROJ_DATA=
+REM $env:PROJ_DATA= /d "C:\..."#works for powershell not in command prompt 
 set "PROJ_DATA=C:\NRCanWorkData\EODMS_CCRS\EODMS_Sentinel_Notebooks\leafAreaIndexMaps_usingJupyter\leaf_py312\Lib\site-packages\rasterio\proj_data"
 
 REM echo %VIRTUAL_ENV%
