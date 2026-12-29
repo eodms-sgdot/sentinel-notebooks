@@ -17,3 +17,21 @@ Set the environment for proj_data
 
 Start jupyter lab
 >> Jupyter lab
+
+If you want to learn step by step basic fire mapping, try Sentinel2_Jun2025_FlinFlonDenareBeach_FireDemo.ipynb 
+If you have your own .geojson file and know the dates of fire, you can make a copy of that .ipynb and replace the .geojson and start date, end date and rerun them.
+
+If you have a latitude and longitude near an active fire, use the Sentinel2_modularized_withNBR_ARComposite.ipynb. Make sure to have the correct start date and end date for the active fire. You can run the given Manitoba example to see how it works, before adding your own. Change the fireProjectName near latitude longitude, to get the files in correct folder name.
+
+In ForestFire_On_Tools.py --- make sure the extract_to is set to correct directory path of your preference 
+in Line 101.
+def process_product_link(product_link, firename):
+    zip_url = product_link
+    # Directory to extract files to
+    extract_to = "sentinel_2_data/2026_Fires/"
+    #extract_to = "/mnt/data/sentinel_2_data/2026_Fires/" + firename #if in AWS EC2
+In Line 181
+    output_dir = os.path.join("Result_Images", "Input_COG_Images", firename, safeFileName)
+
+Note:
+The eight-th step,  in the .ipynb file: "make the request" takes a long time, because it downloads the .SAFE and makes .tif (COGS) for all bands.

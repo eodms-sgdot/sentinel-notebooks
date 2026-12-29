@@ -98,7 +98,8 @@ def find_cloud_level(start_directory):
 def process_product_link(product_link, firename):
     zip_url = product_link
     # Directory to extract files to
-    extract_to = "/mnt/data/sentinel_2_data/2026_Fires/" + firename
+    extract_to = "sentinel_2_data/2026_Fires/" + firename
+    #extract_to = "/mnt/data/sentinel_2_data/2026_Fires/" + firename #if in AWS EC2
     # Download and extract a sentinel 2 SAFE zip
     os.makedirs(extract_to, exist_ok=True)
 
@@ -182,7 +183,8 @@ def find_band_jp2file_make_cog(directory_to_search, band_to_search, safeFileName
     #print(f"JP2 CRS is {jp2_crs}")
 
     # Output COG file path
-    output_dir = os.path.join("/mnt/data", "Result_Images", "Input_COG_Images", firename, safeFileName)
+    #output_dir = os.path.join("/mnt/data", "Result_Images", "Input_COG_Images", firename, safeFileName)
+    output_dir = os.path.join("Result_Images", "Input_COG_Images", firename, safeFileName)
     
     # Create folders if they don't exist
     os.makedirs(output_dir, exist_ok=True)
@@ -205,7 +207,8 @@ def find_band_jp2file_make_cog(directory_to_search, band_to_search, safeFileName
     rio_copy(input_jp2, output_cog,  **cog_profile)
 
     print(f"Converted {input_jp2} to Cloud Optimized GeoTIFF: {output_cog}")
-    write_to_s3(output_cog)
+    #only relevant for AWS Lambda and EC2 runs
+    #write_to_s3(output_cog)
     return output_cog
 
 def get_bands_as_cogs(bands, inputDataDir, firename):
@@ -303,7 +306,8 @@ def save_to_GeoTif(rgb_forTif, compositeType, output_dir, profile_ref_cog):
         dst.update_tags(ns="rio_overview", resampling="average")
 
     print(f"Saved {compositeType} - RGB GeoTiff to: {RGB_output_path}")
-    write_to_s3(RGB_output_path)
+    #needed only in AWS Lambda or EC2
+    #write_to_s3(RGB_output_path)
     return RGB_output_path
 #------------------------------------------------------------------------------
 # Function to have a record of the image collected for each polygon - as a .csv file

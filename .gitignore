@@ -1,3 +1,9 @@
 /input_images
 /fireMaps_usingJupyter/fireOpn_env
 /landCover_usingJupyter/ArcGIS_Portal
+/fireMaps_usingJupyter/.ipynb_checkpoints
+/fireMaps_usingJupyter/examples/.ipynb_checkpoints
+/fireMaps_usingJupyter/examples/__pycache__
+/fireMaps_usingJupyter/examples/Result_Images/Input_COG_Images
+/fireMaps_usingJupyter/examples/Result_Images/FireComposite_Images
+/fireMaps_usingJupyter/examples/Result_Images/NBR_Images
